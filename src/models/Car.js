@@ -26,7 +26,7 @@ const carSchema = new mongoose.Schema(
     stockNumber: {
       type: String,
       trim: true,
-      // unique: true,
+      unique: true,
       sparse: true,
     },
 

@@ -7,30 +7,12 @@ import {
   BUSINESS_NAME,
   BUSINESS_WHATSAPP_URL,
 } from "@/lib/business";
+import { getPublicCar, getPublicLatestCars } from "@/lib/public-cars";
 
 async function getCar(id) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ;
-
   try {
-    const response = await fetch(`${baseUrl}/api/cars/${id}`, {
-      cache: "no-store",
-    });
-
-    if (response.status === 404) {
-      return null;
-    }
-
-    if (!response.ok) {
-      throw new Error("Failed to load car");
-    }
-
-    const result = await response.json();
-
-    if (!result.success) {
-      throw new Error(result.message || "Failed to load car");
-    }
-
-    return result.data;
+    const car = await getPublicCar(id);
+    return car ? { car } : null;
   } catch (error) {
     console.error("Car details fetch error:", error);
 
@@ -43,28 +25,8 @@ async function getCar(id) {
 ============================================================ */
 
 async function getLatestCars(currentCarId) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ;
-
   try {
-    const response = await fetch(`${baseUrl}/api/cars/latest`, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to load latest cars");
-    }
-
-    const result = await response.json();
-
-    if (!result.success) {
-      throw new Error(result.message || "Failed to load latest cars");
-    }
-
-    const latestCars = Array.isArray(result.data) ? result.data : [];
-
-    return latestCars
-      .filter((car) => String(car._id) !== String(currentCarId))
-      .slice(0, 8);
+    return getPublicLatestCars(8, currentCarId);
   } catch (error) {
     console.error("Latest cars fetch error:", error);
 
@@ -257,7 +219,7 @@ export default async function Page({ params }) {
                   <span className="h-[3px] w-[3px] rounded-full bg-black/20" />
 
                   <span>
-                    {formattedKilometraje} {car.mileageUnidad}
+                    {formattedKilometraje} {car.mileageUnit || "km"}
                   </span>
 
                   <span className="h-[3px] w-[3px] rounded-full bg-black/20" />
@@ -364,7 +326,7 @@ export default async function Page({ params }) {
 
               <SpecRow
                 label="Kilometraje"
-                value={`${formattedKilometraje} ${car.mileageUnidad}`}
+                value={`${formattedKilometraje} ${car.mileageUnit || "km"}`}
               />
 
               <SpecRow label="Transmisión" value={car.transmission} />
@@ -662,7 +624,7 @@ function LatestCarCard({ car, index }) {
           <span className="h-[3px] w-[3px] rounded-full bg-black/20" />
 
           <span>
-            {mileage} {car.mileageUnidad}
+            {mileage} {car.mileageUnit || "km"}
           </span>
 
           <span className="h-[3px] w-[3px] rounded-full bg-black/20" />

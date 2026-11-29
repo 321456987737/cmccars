@@ -1,29 +1,27 @@
-import { withAuth } from "next-auth/middleware";
+import { getToken } from "next-auth/jwt";
+import { NextResponse } from "next/server";
 
-export default withAuth(
-  function proxy() {
-    // Authentication is handled by withAuth.
-  },
-  {
-    callbacks: {
-      authorized: ({ token }) => {
-        return token?.role === "admin";
-      },
-    },
+export async function proxy(request) {
+  const { pathname } = request.nextUrl;
 
-    pages: {
-      signIn: "/admin/login",
-    },
+  if (pathname === "/admin/login" || pathname === "/admin/signup") {
+    return NextResponse.next();
   }
-);
+
+  const token = await getToken({
+    req: request,
+    secret: process.env.NEXTAUTH_SECRET,
+  });
+
+  if (token?.role !== "admin") {
+    const loginUrl = new URL("/admin/login", request.url);
+    loginUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.next();
+}
 
 export const config = {
-  matcher: [
-    "/admin",
-    "/admin/dashboard/:path*",
-    "/admin/cars/:path*",
-    "/admin/inquiries/:path*",
-    "/admin/test-drives/:path*",
-    "/admin/settings/:path*",
-  ],
+  matcher: ["/admin/:path*"],
 };

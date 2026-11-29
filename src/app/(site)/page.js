@@ -11,7 +11,7 @@ export default function HomePage() {
       <HeroSection />          
       <BrandsStrip />          
       <FeaturedInventory />
-      {/* <LatestArrivals />        */}
+      {/* <LatestArrivals /> */}
       <StatsSection />         
       <LocationSection />       
       <FAQSection />           

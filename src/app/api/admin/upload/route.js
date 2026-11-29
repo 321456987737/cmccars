@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
 import { rateLimit } from "@/lib/rate-limit";
+import { getAdminSession } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -15,6 +16,14 @@ const ALLOWED_TYPES = [
 ];
 
 export async function POST(request) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   const rateLimitResponse = rateLimit(request, { limit: 10 });
   if (rateLimitResponse) return rateLimitResponse;
 
@@ -155,6 +164,14 @@ export async function POST(request) {
 }
 
 export async function DELETE(request) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   try {
     const body = await request.json();
 

@@ -64,7 +64,7 @@ const DEFAULT_FORM = {
   price: "",
   currency: "USD",
   mileage: "",
-  mileageUnidad: "km",
+  mileageUnit: "km",
   transmission: "Automatic",
   fuelType: "Petrol",
   bodyType: "SUV",
@@ -95,7 +95,7 @@ export default function CarForm({ initialData = null }) {
       currency: initialData.currency || "USD",
       mileage:
         initialData.mileage !== undefined ? String(initialData.mileage) : "",
-      mileageUnidad: initialData.mileageUnidad || "km",
+      mileageUnit: initialData.mileageUnit || "km",
       transmission: initialData.transmission || "Automatic",
       fuelType: initialData.fuelType || "Petrol",
       bodyType: initialData.bodyType || "SUV",
@@ -412,7 +412,7 @@ export default function CarForm({ initialData = null }) {
         price: Number(form.price),
         currency: form.currency.trim().toUpperCase(),
         mileage: Number(form.mileage || 0),
-        mileageUnidad: form.mileageUnidad,
+        mileageUnit: form.mileageUnit,
         transmission: form.transmission,
         fuelType: form.fuelType,
         bodyType: form.bodyType,
@@ -595,8 +595,8 @@ export default function CarForm({ initialData = null }) {
 
             <SelectField
               label="Unidad"
-              name="mileageUnidad"
-              value={form.mileageUnidad}
+              name="mileageUnit"
+              value={form.mileageUnit}
               onChange={handleChange}
               options={MILEAGE_UNITS}
             />

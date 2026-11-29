@@ -3,6 +3,17 @@ import mongoose from "mongoose";
 
 import { connectDB } from "@/lib/db";
 import TestDrive from "@/models/TestDrive";
+import { getAdminSession } from "@/lib/auth";
+
+async function requireAdmin() {
+  const session = await getAdminSession();
+  return session
+    ? null
+    : NextResponse.json(
+        { success: false, message: "Unauthorized" },
+        { status: 401 },
+      );
+}
 
 const ALLOWED_STATUSES = [
   "Pending",
@@ -15,6 +26,9 @@ export async function GET(
   request,
   { params }
 ) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     await connectDB();
 
@@ -78,6 +92,9 @@ export async function PATCH(
   request,
   { params }
 ) {
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     await connectDB();
 

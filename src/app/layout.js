@@ -1,4 +1,5 @@
-import { Bebas_Neue, Montserrat } from "next/font/google";
+import "@fontsource/bebas-neue/400.css";
+import "@fontsource/montserrat/index.css";
 import Providers from "../lib/providers";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
@@ -6,18 +7,6 @@ import {
   BUSINESS_FULL_NAME,
   BUSINESS_LOCATION,
 } from "@/lib/business";
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-});
-
 export const metadata = {
   title: BUSINESS_FULL_NAME,
   description: `${BUSINESS_FULL_NAME} is a car dealership in ${BUSINESS_LOCATION}.`,
@@ -29,7 +18,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${bebasNeue.variable} ${montserrat.variable}`}>
+      <body>
         <Analytics/>
         <Providers>{children}</Providers>
       </body>

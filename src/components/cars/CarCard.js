@@ -49,7 +49,7 @@ export default function CarCard({ car }) {
             </Link>
 
             <p className="mt-1 text-sm text-black/50">
-              {car.year} · {formattedKilometraje} {car.mileageUnidad}
+              {car.year} · {formattedKilometraje} {car.mileageUnit || "km"}
             </p>
           </div>
 

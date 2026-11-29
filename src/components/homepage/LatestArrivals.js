@@ -94,7 +94,7 @@ function CarCard({ car, index }) {
                 <span className="h-[3px] w-[3px] rounded-full bg-white/25" />
                 <span>
                   {Number(car.mileage).toLocaleString("en-US")}{" "}
-                  {car.mileageUnidad || "km"}
+                  {car.mileageUnit || "km"}
                 </span>
               </>
             )}

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CarForm from "@/components/admin/CarForm";
+import { getSiteUrl } from "@/lib/site-url";
 
 async function getCar(id) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const baseUrl = getSiteUrl();
   try {
     const response = await fetch(`${baseUrl}/api/admin/cars/${id}`, {
       cache: "no-store",

@@ -88,7 +88,7 @@ export default function NotFoundPage() {
                   Wrong destination?
                 </p>
                 <p className="mt-1 font-montserrat text-[10px] text-white/35">
-                  This road doesn't lead anywhere.
+                  This road doesn&apos;t lead anywhere.
                 </p>
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function NotFoundPage() {
             </h2>
 
             <p className="mt-6 max-w-sm font-montserrat text-sm leading-7 text-white/45">
-              The page you're looking for doesn't exist, has been moved,
+              The page you&apos;re looking for doesn&apos;t exist, has been moved,
               o no está disponible temporalmente. Volvamos a ponerte en ruta.
             </p>
 

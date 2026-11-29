@@ -5,8 +5,18 @@ import { connectDB } from "@/lib/db";
 import Car from "@/models/Car";
 import Inquiry from "@/models/Inquiry";
 import TestDrive from "@/models/TestDrive";
+import User from "@/models/User";
+import { getAdminSession } from "@/lib/auth";
 
 export async function GET() {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   try {
     await connectDB();
 
@@ -39,11 +49,7 @@ export async function GET() {
         status: "Sold",
       }),
 
-      /*
-       * User model doesn't exist yet.
-       * Return 0 for now.
-       */
-      Promise.resolve(0),
+      User.countDocuments(),
 
       Inquiry.countDocuments(),
 

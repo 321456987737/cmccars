@@ -73,7 +73,7 @@ export default function AdminSignupPage() {
 
       setSuccess("Account created. Redirecting to login...");
 
-      setHoraout(() => {
+      window.setTimeout(() => {
         router.replace("/admin/login");
       }, 1000);
     } catch (error) {

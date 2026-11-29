@@ -45,8 +45,6 @@ export default function Header() {
   const { data: session } = useSession();
   const user = session?.user;
 
-  console.log(user, "the user");
-
   const pathname = usePathname();
 
   const { scrollY } = useScroll();

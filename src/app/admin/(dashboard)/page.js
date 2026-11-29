@@ -185,11 +185,6 @@ export default function AdminPanelPage() {
             description="Gestiona las próximas solicitudes de prueba de conducción."
           />
 
-          <QuickAcción
-            href="/admin/businesses"
-            title="Perfil del negocio"
-            description="Update dealership information."
-          />
         </div>
       </section>
 

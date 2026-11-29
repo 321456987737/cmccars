@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import Car from "@/models/Car";
+import { getAdminSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,14 @@ export const dynamic = "force-dynamic";
 ============================================================ */
 
 export async function GET(request) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   try {
     await connectDB();
 
@@ -367,34 +376,6 @@ export async function GET(request) {
     const hasPreviousPage = page > 1;
 
     /* ======================================================
-        SERVER LOG
-    ====================================================== */
-
-    console.log("Cars GET:", {
-      page,
-      limit,
-      skip,
-      returnedCars: cars.length,
-      total,
-      totalPages,
-      hasNextPage,
-      filters: {
-        search,
-        status: filter.status || "ALL",
-        make,
-        bodyType,
-        fuelType,
-        transmission,
-        condition,
-        minPrice,
-        maxPrice,
-        minYear,
-        maxYear,
-        sort,
-      },
-    });
-
-    /* ======================================================
         RESPONSE
     ====================================================== */
 
@@ -439,6 +420,14 @@ export async function GET(request) {
 ============================================================ */
 
 export async function POST(request) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   const rateLimitResponse = rateLimit(request, { limit: 10 });
   if (rateLimitResponse) return rateLimitResponse;
 

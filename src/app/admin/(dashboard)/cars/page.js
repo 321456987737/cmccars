@@ -400,7 +400,7 @@ export default function AdminCarsPage() {
 
                         <td className="px-6 py-5">
                           <p className="text-sm text-black/55">
-                            {formatNumber(car.mileage)} {car.mileageUnidad}
+                            {formatNumber(car.mileage)} {car.mileageUnit || "km"}
                           </p>
                         </td>
 
@@ -507,7 +507,7 @@ export default function AdminCarsPage() {
                         </p>
 
                         <p className="mt-1 text-xs font-semibold">
-                          {formatNumber(car.mileage)} {car.mileageUnidad}
+                          {formatNumber(car.mileage)} {car.mileageUnit || "km"}
                         </p>
                       </div>
 

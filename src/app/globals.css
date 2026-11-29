@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-heading: var(--font-bebas-neue), "Arial Narrow", sans-serif;
-  --font-body: var(--font-montserrat), Arial, sans-serif;
+  --font-heading: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Montserrat", Arial, sans-serif;
 }
 
 body {
@@ -10,12 +10,12 @@ body {
 }
 
 .font-bebas {
-  font-family: var(--font-bebas-neue), "Arial Narrow", sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: 0.005em;
 }
 
 .font-montserrat {
-  font-family: var(--font-montserrat), Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 

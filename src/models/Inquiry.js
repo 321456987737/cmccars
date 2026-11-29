@@ -2,13 +2,6 @@ import mongoose from "mongoose";
 
 const inquirySchema = new mongoose.Schema(
   {
-    businessId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Business",
-      required: true,
-      index: true,
-    },
-
     carId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Car",
