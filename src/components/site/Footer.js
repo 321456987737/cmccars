@@ -39,7 +39,7 @@ const navigation = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#181818] text-white">
+    <footer className="relative overflow-hidden bg-[#181818] text-white md:pb-0 pb-20">
       {/* ======================================================
           TOP CTA
       ====================================================== */}
